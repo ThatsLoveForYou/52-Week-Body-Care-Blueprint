@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  /* Font options - use --font-display or --font-sans in your HTML */
+  --font-display: 'DM Serif Display', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+
+  /* TLFY Resilience — Forest Green + Aqua Theme */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-input: hsl(var(--input));
+
+  /* Gold accent — used for inspirational quotes and premium highlights */
+  --color-gold: #C9A940;
+  --color-gold-light: #E8C96A;
+  --color-gold-dim: rgba(201, 169, 64, 0.15);
+
+  /* Category Colors — tuned for dark forest green background */
+  --color-cat-movement-bg: #1a3f2b;
+  --color-cat-movement-text: #5ae0a0;
+  --color-cat-nutrition-bg: #3a2810;
+  --color-cat-nutrition-text: #f5c07a;
+  --color-cat-mindfulness-bg: #2a1f40;
+  --color-cat-mindfulness-text: #c5a6f5;
+  --color-cat-sleep-bg: #1a2240;
+  --color-cat-sleep-text: #8aabf5;
+  --color-cat-skincare-bg: #3a1a2a;
+  --color-cat-skincare-text: #f5a0c0;
+  --color-cat-hydration-bg: #0f2d38;
+  --color-cat-hydration-text: #3dd6ea;
+  --color-cat-selfcare-bg: #38101c;
+  --color-cat-selfcare-text: #f5849a;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+/* Default: Forest Green Theme */
+:root {
+  --background: 155 38% 11%;    /* Deep Forest #122218 */
+  --foreground: 150 20% 93%;    /* Soft Cream #E9F2ED */
+  --primary: 174 68% 44%;       /* Aqua #23C4B0 */
+  --primary-foreground: 155 40% 9%;
+  --secondary: 155 28% 17%;     /* Elevated forest */
+  --secondary-foreground: 150 20% 85%;
+  --muted: 155 28% 16%;
+  --muted-foreground: 150 15% 55%;
+  --accent: 174 40% 18%;        /* Deep aqua tint */
+  --accent-foreground: 174 70% 72%;
+  --destructive: 0 60% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 155 25% 20%;
+  --ring: 174 68% 44%;
+  --card: 155 32% 14%;          /* Slightly lighter than bg */
+  --card-foreground: 150 20% 93%;
+  --popover: 155 32% 14%;
+  --popover-foreground: 150 20% 93%;
+  --input: 155 25% 20%;
+  --radius: 0.75rem;
+}
+
+/* Alternative: Aqua Glow Theme - add class="theme-aqua" to <html> to activate */
+.theme-aqua {
+  --primary: 174 100% 45%;          /* #00e5cc aqua */
+  --primary-foreground: 210 73% 8%; /* Very dark navy for contrast on aqua */
+  --secondary: 43 85% 52%;          /* #e6aa1f gold */
+  --secondary-foreground: 210 73% 8%;
+  --background: 210 73% 5%;
+  --foreground: 0 0% 100%;
+  --card: 210 60% 8%;
+  --card-foreground: 0 0% 100%;
+  --popover: 210 60% 8%;
+  --popover-foreground: 0 0% 100%;
+  --muted: 210 40% 14%;
+  --muted-foreground: 210 20% 70%;
+  --accent: 174 100% 45%;
+  --accent-foreground: 210 73% 8%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 210 30% 18%;
+  --input: 210 30% 18%;
+  --ring: 174 100% 45%;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+    background-color: #050e1a;
+    background-image: url('/tlfy-resilience.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  /* 60% dark overlay sitting above the image, below all content */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 20, 0.62);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Ensure all page content sits above the overlay */
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-wide font-normal text-foreground;
+  }
+}
+
+/* Aqua glow on focused interactive elements */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Aqua glow pulse — used on primary CTA buttons and accents */
+@keyframes aqua-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 18px 4px hsl(174 100% 45% / 0.55), 0 0 40px 10px hsl(174 100% 45% / 0.25);
+  }
+  50% {
+    box-shadow: 0 0 28px 8px hsl(174 100% 45% / 0.80), 0 0 60px 20px hsl(174 100% 45% / 0.40);
+  }
+}
+
+/* Gold glow pulse — used on secondary/pricing CTA */
+@keyframes gold-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 18px 4px hsl(43 85% 52% / 0.55), 0 0 40px 10px hsl(43 85% 52% / 0.25);
+  }
+  50% {
+    box-shadow: 0 0 28px 8px hsl(43 85% 52% / 0.80), 0 0 60px 20px hsl(43 85% 52% / 0.40);
+  }
+}
+
+.glow-aqua {
+  animation: aqua-glow-pulse 3s ease-in-out infinite;
+}
+
+.glow-gold {
+  animation: gold-glow-pulse 3s ease-in-out infinite;
+}
+
+/* Cards with frosted glass look over the artwork */
+.glass-card {
+  background: rgba(5, 18, 35, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 229, 204, 0.15);
+}
+
+.transition-slow {
+  transition-duration: 800ms;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.6);
+}
